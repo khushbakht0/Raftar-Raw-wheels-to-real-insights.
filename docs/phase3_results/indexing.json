@@ -1,0 +1,218 @@
+{
+ "before": {
+  "B1": {
+   "title": "B1 Toyota Corolla 2016-2018: listings and average price per city",
+   "exec_ms": 38.96,
+   "plan_ms": 0.51,
+   "cost": 2552.46,
+   "nodes": [
+    "Aggregate",
+    "Sort",
+    "Hash Join",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "GroupAggregate  (cost=2544.01..2552.46 rows=333 width=49) (actual time=25.280..26.580 rows=149.00 loops=1)\n  Group Key: c.city_name\n  Buffers: shared hit=1151\n  ->  Sort  (cost=2544.01..2544.88 rows=345 width=14) (actual time=25.260..25.390 rows=2755.00 loops=1)\n        Sort Key: c.city_name\n        Sort Method: quicksort  Memory: 185kB\n        Buffers: shared hit=1151\n        ->  Hash Join  (cost=497.55..2529.47 rows=345 width=14) (actual time=6.263..22.312 rows=2755.00 loops=1)\n              Hash Cond: (f.city_key = c.city_key)\n              Buffers: shared hit=1151\n              ->  Hash Join  (cost=487.05..2518.06 rows=345 width=9) (actual time=5.969..21.073 rows=2755.00 loops=1)\n                    Hash Cond: (f.vehicle_key = v.vehicle_key)\n                    Buffers: shared hit=1148\n                    ->  Seq Scan on fact_listing_observation f  (cost=0.00..1798.49 rows=88549 width=13) (actual time=0.028..5.271 rows=88549.00 loops=1)\n                          Buffers: shared hit=913\n                    ->  Hash  (cost=486.44..486.44 rows=49 width=4) (actual time=5.916..5.917 rows=118.00 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 13kB\n                          Buffers: shared hit=235\n                          ->  Seq Scan on dim_vehicle v  (cost=0.00..486.44 rows=49 width=4) (actual time=4.682..5.861 rows=118.00 loops=1)\n                                Filter: ((model_year >= 2016) AND (model_year <= 2018) AND (make = 'Toyota'::text) AND (model = 'Corolla'::text))\n                                Rows Removed by Filter: 12454\n                                Buffers: shared hit=235\n              ->  Hash  (cost=6.33..6.33 rows=333 width=13) (actual time=0.278..0.278 rows=333.00 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=3\n                    ->  Seq Scan on dim_city c  (cost=0.00..6.33 rows=333 width=13) (actual time=0.068..0.157 rows=333.00 loops=1)\n                          Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=10\nPlanning Time: 0.572 ms\nExecution Time: 26.723 ms",
+   "rows": 149.0
+  },
+  "B2": {
+   "title": "B2 All listings in one city (Peshawar): count and average price",
+   "exec_ms": 21.65,
+   "plan_ms": 0.28,
+   "cost": 2042.41,
+   "nodes": [
+    "Aggregate",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "Aggregate  (cost=2042.40..2042.41 rows=1 width=40) (actual time=20.887..20.890 rows=1.00 loops=1)\n  Buffers: shared hit=916\n  ->  Hash Join  (cost=7.18..2041.07 rows=266 width=5) (actual time=0.054..19.542 rows=4355.00 loops=1)\n        Hash Cond: (f.city_key = c.city_key)\n        Buffers: shared hit=916\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..1798.49 rows=88549 width=9) (actual time=0.012..6.561 rows=88549.00 loops=1)\n              Buffers: shared hit=913\n        ->  Hash  (cost=7.16..7.16 rows=1 width=4) (actual time=0.038..0.039 rows=1.00 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 9kB\n              Buffers: shared hit=3\n              ->  Seq Scan on dim_city c  (cost=0.00..7.16 rows=1 width=4) (actual time=0.013..0.036 rows=1.00 loops=1)\n                    Filter: (city_name = 'Peshawar'::text)\n                    Rows Removed by Filter: 332\n                    Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=4\nPlanning Time: 0.217 ms\nExecution Time: 20.923 ms",
+   "rows": 1.0
+  },
+  "B3": {
+   "title": "B3 Listings updated in the last three days of the extract",
+   "exec_ms": 18.08,
+   "plan_ms": 0.16,
+   "cost": 2362.43,
+   "nodes": [
+    "Aggregate",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "HashAggregate  (cost=2347.81..2362.43 rows=1462 width=12) (actual time=15.156..15.163 rows=3.00 loops=1)\n  Group Key: d.full_date\n  Batches: 1  Memory Usage: 65kB\n  Buffers: shared hit=923\n  ->  Hash Join  (cost=42.90..2306.10 rows=8343 width=4) (actual time=0.358..13.457 rows=8081.00 loops=1)\n        Hash Cond: (f.last_updated_date_key = d.date_key)\n        Buffers: shared hit=923\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..2241.23 rows=8343 width=4) (actual time=0.012..11.115 rows=8081.00 loops=1)\n              Filter: ((last_updated_date_key >= 20221008) AND (last_updated_date_key <= 20221010))\n              Rows Removed by Filter: 80468\n              Buffers: shared hit=913\n        ->  Hash  (cost=24.62..24.62 rows=1462 width=8) (actual time=0.341..0.342 rows=1462.00 loops=1)\n              Buckets: 2048  Batches: 1  Memory Usage: 74kB\n              Buffers: shared hit=10\n              ->  Seq Scan on dim_date d  (cost=0.00..24.62 rows=1462 width=8) (actual time=0.007..0.165 rows=1462.00 loops=1)\n                    Buffers: shared hit=10\nPlanning Time: 0.166 ms\nExecution Time: 15.199 ms",
+   "rows": 3.0
+  },
+  "B4": {
+   "title": "B4 Very expensive listings: price between 9 and 9.5 million, cheapest first",
+   "exec_ms": 18.03,
+   "plan_ms": 0.13,
+   "cost": 2255.24,
+   "nodes": [
+    "Limit",
+    "Sort",
+    "Seq Scan"
+   ],
+   "plan_text": "Limit  (cost=2254.99..2255.24 rows=100 width=17) (actual time=15.009..15.019 rows=100.00 loops=1)\n  Buffers: shared hit=913\n  ->  Sort  (cost=2254.99..2255.89 rows=360 width=17) (actual time=15.008..15.012 rows=100.00 loops=1)\n        Sort Key: asking_price_pkr\n        Sort Method: top-N heapsort  Memory: 36kB\n        Buffers: shared hit=913\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..2241.23 rows=360 width=17) (actual time=0.024..14.802 rows=416.00 loops=1)\n              Filter: ((asking_price_pkr >= '9000000'::numeric) AND (asking_price_pkr <= '9500000'::numeric))\n              Rows Removed by Filter: 88133\n              Buffers: shared hit=913\nPlanning Time: 0.137 ms\nExecution Time: 15.041 ms",
+   "rows": 100.0
+  },
+  "B5": {
+   "title": "B5 Rare model lookup: all Honda Vezel 2021 listings with city",
+   "exec_ms": 16.73,
+   "plan_ms": 1.39,
+   "cost": 2487.19,
+   "nodes": [
+    "Nested Loop",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan",
+    "Index Scan on dim_city_pkey"
+   ],
+   "plan_text": "Nested Loop  (cost=455.17..2487.19 rows=7 width=22) (actual time=2.496..13.958 rows=17.00 loops=1)\n  Buffers: shared hit=1182\n  ->  Hash Join  (cost=455.02..2486.03 rows=7 width=17) (actual time=2.479..13.848 rows=17.00 loops=1)\n        Hash Cond: (f.vehicle_key = v.vehicle_key)\n        Buffers: shared hit=1148\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..1798.49 rows=88549 width=21) (actual time=0.011..4.369 rows=88549.00 loops=1)\n              Buffers: shared hit=913\n        ->  Hash  (cost=455.01..455.01 rows=1 width=4) (actual time=1.519..1.520 rows=7.00 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 9kB\n              Buffers: shared hit=235\n              ->  Seq Scan on dim_vehicle v  (cost=0.00..455.01 rows=1 width=4) (actual time=0.313..1.517 rows=7.00 loops=1)\n                    Filter: ((make = 'Honda'::text) AND (model = 'Vezel'::text) AND (model_year = 2021))\n                    Rows Removed by Filter: 12565\n                    Buffers: shared hit=235\n  ->  Index Scan using dim_city_pkey on dim_city c  (cost=0.15..0.17 rows=1 width=13) (actual time=0.004..0.004 rows=1.00 loops=17)\n        Index Cond: (city_key = f.city_key)\n        Index Searches: 17\n        Buffers: shared hit=34\nPlanning:\n  Buffers: shared hit=10\nPlanning Time: 0.276 ms\nExecution Time: 13.988 ms",
+   "rows": 17.0
+  },
+  "B6": {
+   "title": "B6 Average price per make (reads the whole fact table, so an index should not help)",
+   "exec_ms": 74.41,
+   "plan_ms": 0.25,
+   "cost": 3214.08,
+   "nodes": [
+    "Aggregate",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "HashAggregate  (cost=3213.00..3214.08 rows=72 width=47) (actual time=70.773..70.806 rows=71.00 loops=1)\n  Group Key: v.make\n  Batches: 1  Memory Usage: 56kB\n  Buffers: shared hit=1148\n  ->  Hash Join  (cost=517.87..2548.88 rows=88549 width=12) (actual time=3.762..43.479 rows=88549.00 loops=1)\n        Hash Cond: (f.vehicle_key = v.vehicle_key)\n        Buffers: shared hit=1148\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..1798.49 rows=88549 width=9) (actual time=0.013..5.449 rows=88549.00 loops=1)\n              Buffers: shared hit=913\n        ->  Hash  (cost=360.72..360.72 rows=12572 width=11) (actual time=3.674..3.675 rows=12572.00 loops=1)\n              Buckets: 16384  Batches: 1  Memory Usage: 676kB\n              Buffers: shared hit=235\n              ->  Seq Scan on dim_vehicle v  (cost=0.00..360.72 rows=12572 width=11) (actual time=0.009..1.630 rows=12572.00 loops=1)\n                    Buffers: shared hit=235\nPlanning:\n  Buffers: shared hit=6\nPlanning Time: 0.199 ms\nExecution Time: 70.961 ms",
+   "rows": 71.0
+  }
+ },
+ "after": {
+  "B1": {
+   "title": "B1 Toyota Corolla 2016-2018: listings and average price per city",
+   "exec_ms": 6.49,
+   "plan_ms": 0.68,
+   "cost": 2091.1,
+   "nodes": [
+    "Aggregate",
+    "Sort",
+    "Hash Join",
+    "Nested Loop",
+    "Index Scan on idx_dim_vehicle_make_model_year",
+    "Index Scan on idx_fact_vehicle_key",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "GroupAggregate  (cost=2082.65..2091.10 rows=333 width=49) (actual time=9.494..10.781 rows=149.00 loops=1)\n  Group Key: c.city_name\n  Buffers: shared hit=2794\n  ->  Sort  (cost=2082.65..2083.52 rows=345 width=14) (actual time=9.476..9.614 rows=2755.00 loops=1)\n        Sort Key: c.city_name\n        Sort Method: quicksort  Memory: 185kB\n        Buffers: shared hit=2794\n        ->  Hash Join  (cost=11.07..2068.11 rows=345 width=14) (actual time=0.261..6.403 rows=2755.00 loops=1)\n              Hash Cond: (f.city_key = c.city_key)\n              Buffers: shared hit=2794\n              ->  Nested Loop  (cost=0.58..2056.70 rows=345 width=9) (actual time=0.056..4.048 rows=2755.00 loops=1)\n                    Buffers: shared hit=2791\n                    ->  Index Scan using idx_dim_vehicle_make_model_year on dim_vehicle v  (cost=0.29..86.61 rows=49 width=4) (actual time=0.039..0.103 rows=118.00 loops=1)\n                          Index Cond: ((make = 'Toyota'::text) AND (model = 'Corolla'::text) AND (model_year >= 2016) AND (model_year <= 2018))\n                          Index Searches: 1\n                          Buffers: shared hit=8\n                    ->  Index Scan using idx_fact_vehicle_key on fact_listing_observation f  (cost=0.29..40.09 rows=12 width=13) (actual time=0.004..0.026 rows=23.35 loops=118)\n                          Index Cond: (vehicle_key = v.vehicle_key)\n                          Index Searches: 118\n                          Buffers: shared hit=2783\n              ->  Hash  (cost=6.33..6.33 rows=333 width=13) (actual time=0.194..0.194 rows=333.00 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 24kB\n                    Buffers: shared hit=3\n                    ->  Seq Scan on dim_city c  (cost=0.00..6.33 rows=333 width=13) (actual time=0.031..0.099 rows=333.00 loops=1)\n                          Buffers: shared hit=3\nPlanning:\n  Buffers: shared hit=22\nPlanning Time: 0.737 ms\nExecution Time: 11.050 ms",
+   "rows": 149.0
+  },
+  "B2": {
+   "title": "B2 All listings in one city (Peshawar): count and average price",
+   "exec_ms": 2.62,
+   "plan_ms": 0.26,
+   "cost": 665.06,
+   "nodes": [
+    "Aggregate",
+    "Nested Loop",
+    "Seq Scan",
+    "Bitmap Heap Scan",
+    "Bitmap Index Scan on idx_fact_city_key"
+   ],
+   "plan_text": "Aggregate  (cost=665.05..665.06 rows=1 width=40) (actual time=3.035..3.037 rows=1.00 loops=1)\n  Buffers: shared hit=896\n  ->  Nested Loop  (cost=6.76..663.72 rows=266 width=5) (actual time=0.263..2.370 rows=4355.00 loops=1)\n        Buffers: shared hit=896\n        ->  Seq Scan on dim_city c  (cost=0.00..7.16 rows=1 width=4) (actual time=0.017..0.043 rows=1.00 loops=1)\n              Filter: (city_name = 'Peshawar'::text)\n              Rows Removed by Filter: 332\n              Buffers: shared hit=3\n        ->  Bitmap Heap Scan on fact_listing_observation f  (cost=6.76..653.36 rows=319 width=9) (actual time=0.245..1.766 rows=4355.00 loops=1)\n              Recheck Cond: (city_key = c.city_key)\n              Heap Blocks: exact=887\n              Buffers: shared hit=893\n              ->  Bitmap Index Scan on idx_fact_city_key  (cost=0.00..6.69 rows=319 width=0) (actual time=0.157..0.157 rows=4355.00 loops=1)\n                    Index Cond: (city_key = c.city_key)\n                    Index Searches: 1\n                    Buffers: shared hit=6\nPlanning:\n  Buffers: shared hit=10\nPlanning Time: 0.252 ms\nExecution Time: 3.065 ms",
+   "rows": 1.0
+  },
+  "B3": {
+   "title": "B3 Listings updated in the last three days of the extract",
+   "exec_ms": 4.1,
+   "plan_ms": 0.23,
+   "cost": 309.59,
+   "nodes": [
+    "Aggregate",
+    "Hash Join",
+    "Index Only Scan on idx_fact_last_updated_date_key",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "HashAggregate  (cost=294.97..309.59 rows=1462 width=12) (actual time=4.475..4.483 rows=3.00 loops=1)\n  Group Key: d.full_date\n  Batches: 1  Memory Usage: 65kB\n  Buffers: shared hit=19\n  ->  Hash Join  (cost=43.19..255.20 rows=7954 width=4) (actual time=0.335..2.793 rows=8081.00 loops=1)\n        Hash Cond: (f.last_updated_date_key = d.date_key)\n        Buffers: shared hit=19\n        ->  Index Only Scan using idx_fact_last_updated_date_key on fact_listing_observation f  (cost=0.29..191.37 rows=7954 width=4) (actual time=0.008..0.730 rows=8081.00 loops=1)\n              Index Cond: ((last_updated_date_key >= 20221008) AND (last_updated_date_key <= 20221010))\n              Heap Fetches: 0\n              Index Searches: 1\n              Buffers: shared hit=9\n        ->  Hash  (cost=24.62..24.62 rows=1462 width=8) (actual time=0.323..0.324 rows=1462.00 loops=1)\n              Buckets: 2048  Batches: 1  Memory Usage: 74kB\n              Buffers: shared hit=10\n              ->  Seq Scan on dim_date d  (cost=0.00..24.62 rows=1462 width=8) (actual time=0.013..0.155 rows=1462.00 loops=1)\n                    Buffers: shared hit=10\nPlanning:\n  Buffers: shared hit=9\nPlanning Time: 0.231 ms\nExecution Time: 4.521 ms",
+   "rows": 3.0
+  },
+  "B4": {
+   "title": "B4 Very expensive listings: price between 9 and 9.5 million, cheapest first",
+   "exec_ms": 0.1,
+   "plan_ms": 0.09,
+   "cost": 353.28,
+   "nodes": [
+    "Limit",
+    "Index Scan on idx_fact_asking_price"
+   ],
+   "plan_text": "Limit  (cost=0.42..353.28 rows=100 width=16) (actual time=0.016..0.106 rows=100.00 loops=1)\n  Buffers: shared hit=97\n  ->  Index Scan using idx_fact_asking_price on fact_listing_observation f  (cost=0.42..917.87 rows=260 width=16) (actual time=0.015..0.099 rows=100.00 loops=1)\n        Index Cond: ((asking_price_pkr >= '9000000'::numeric) AND (asking_price_pkr <= '9500000'::numeric))\n        Index Searches: 1\n        Buffers: shared hit=97\nPlanning Time: 0.146 ms\nExecution Time: 0.125 ms",
+   "rows": 100.0
+  },
+  "B5": {
+   "title": "B5 Rare model lookup: all Honda Vezel 2021 listings with city",
+   "exec_ms": 0.14,
+   "plan_ms": 0.36,
+   "cost": 57.99,
+   "nodes": [
+    "Nested Loop",
+    "Nested Loop",
+    "Index Scan on idx_dim_vehicle_make_model_year",
+    "Bitmap Heap Scan",
+    "Bitmap Index Scan on idx_fact_vehicle_key",
+    "Index Scan on dim_city_pkey"
+   ],
+   "plan_text": "Nested Loop  (cost=4.82..57.99 rows=7 width=21) (actual time=0.031..0.106 rows=17.00 loops=1)\n  Buffers: shared hit=68\n  ->  Nested Loop  (cost=4.67..56.84 rows=7 width=16) (actual time=0.028..0.083 rows=17.00 loops=1)\n        Buffers: shared hit=34\n        ->  Index Scan using idx_dim_vehicle_make_model_year on dim_vehicle v  (cost=0.29..8.31 rows=1 width=4) (actual time=0.011..0.013 rows=7.00 loops=1)\n              Index Cond: ((make = 'Honda'::text) AND (model = 'Vezel'::text) AND (model_year = 2021))\n              Index Searches: 1\n              Buffers: shared hit=3\n        ->  Bitmap Heap Scan on fact_listing_observation f  (cost=4.39..48.41 rows=12 width=20) (actual time=0.005..0.006 rows=2.43 loops=7)\n              Recheck Cond: (vehicle_key = v.vehicle_key)\n              Heap Blocks: exact=17\n              Buffers: shared hit=31\n              ->  Bitmap Index Scan on idx_fact_vehicle_key  (cost=0.00..4.38 rows=12 width=0) (actual time=0.002..0.002 rows=2.43 loops=7)\n                    Index Cond: (vehicle_key = v.vehicle_key)\n                    Index Searches: 7\n                    Buffers: shared hit=14\n  ->  Index Scan using dim_city_pkey on dim_city c  (cost=0.15..0.17 rows=1 width=13) (actual time=0.001..0.001 rows=1.00 loops=17)\n        Index Cond: (city_key = f.city_key)\n        Index Searches: 17\n        Buffers: shared hit=34\nPlanning:\n  Buffers: shared hit=22\nPlanning Time: 0.329 ms\nExecution Time: 0.125 ms",
+   "rows": 17.0
+  },
+  "B6": {
+   "title": "B6 Average price per make (reads the whole fact table, so an index should not help)",
+   "exec_ms": 126.6,
+   "plan_ms": 0.51,
+   "cost": 3214.08,
+   "nodes": [
+    "Aggregate",
+    "Hash Join",
+    "Seq Scan",
+    "Hash",
+    "Seq Scan"
+   ],
+   "plan_text": "HashAggregate  (cost=3213.00..3214.08 rows=72 width=47) (actual time=204.612..204.679 rows=71.00 loops=1)\n  Group Key: v.make\n  Batches: 1  Memory Usage: 56kB\n  Buffers: shared hit=1148\n  ->  Hash Join  (cost=517.87..2548.88 rows=88549 width=12) (actual time=9.980..119.121 rows=88549.00 loops=1)\n        Hash Cond: (f.vehicle_key = v.vehicle_key)\n        Buffers: shared hit=1148\n        ->  Seq Scan on fact_listing_observation f  (cost=0.00..1798.49 rows=88549 width=9) (actual time=0.019..17.604 rows=88549.00 loops=1)\n              Buffers: shared hit=913\n        ->  Hash  (cost=360.72..360.72 rows=12572 width=11) (actual time=9.813..9.814 rows=12572.00 loops=1)\n              Buckets: 16384  Batches: 1  Memory Usage: 676kB\n              Buffers: shared hit=235\n              ->  Seq Scan on dim_vehicle v  (cost=0.00..360.72 rows=12572 width=11) (actual time=0.015..4.713 rows=12572.00 loops=1)\n                    Buffers: shared hit=235\nPlanning:\n  Buffers: shared hit=12\nPlanning Time: 0.442 ms\nExecution Time: 204.927 ms",
+   "rows": 71.0
+  }
+ },
+ "index_sizes": [
+  [
+   "idx_dim_city_name",
+   "32 kB"
+  ],
+  [
+   "idx_dim_vehicle_make_model_year",
+   "200 kB"
+  ],
+  [
+   "idx_fact_asking_price",
+   "1968 kB"
+  ],
+  [
+   "idx_fact_city_key",
+   "632 kB"
+  ],
+  [
+   "idx_fact_last_updated_date_key",
+   "632 kB"
+  ],
+  [
+   "idx_fact_vehicle_key",
+   "848 kB"
+  ]
+ ],
+ "fact_size": "7304 kB",
+ "runs": 7
+}

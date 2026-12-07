@@ -1,0 +1,23 @@
+body_type,listings,share_pct,median_price
+Sedan,34093,38.50,2500000.0
+Hatchback,30014,33.90,1500000.0
+Unknown,8465,9.56,1600000.0
+SUV,6093,6.88,6800000.0
+Mini Van,1784,2.01,1525000.0
+Crossover,1630,1.84,5500000.0
+Double Cabin,1110,1.25,8800000.0
+MPV,1006,1.14,3900000.0
+Compact sedan,920,1.04,3950000.0
+Van,896,1.01,1240000.0
+Micro Van,662,0.75,1415000.0
+Pick Up,613,0.69,1200000.0
+Station Wagon,445,0.50,2500000.0
+Compact SUV,426,0.48,7900000.0
+Coupe,118,0.13,2362500.0
+High Roof,109,0.12,4200000.0
+Single Cabin,58,0.07,4075000.0
+Off-Road Vehicles,48,0.05,1575000.0
+Convertible,35,0.04,3400000.0
+Truck,16,0.02,2675000.0
+Subcompact hatchback,6,0.01,3187500.0
+Mini Vehicles,2,0.00,1962500.0

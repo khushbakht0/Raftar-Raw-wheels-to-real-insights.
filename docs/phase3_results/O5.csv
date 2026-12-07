@@ -1,0 +1,16 @@
+province,transmission,listings,median_price
+Islamabad Capital Territory,Automatic,7289,3750000
+Islamabad Capital Territory,Manual,5454,1367500
+Islamabad Capital Territory,ALL TRANSMISSIONS,12743,2450000
+Khyber Pakhtunkhwa,Automatic,4373,2820000
+Khyber Pakhtunkhwa,Manual,3813,1050000
+Khyber Pakhtunkhwa,ALL TRANSMISSIONS,8186,1800000
+Punjab,Automatic,21798,3600000
+Punjab,Manual,24999,1350000
+Punjab,ALL TRANSMISSIONS,46797,2150000
+Sindh,Automatic,11267,3250000
+Sindh,Manual,8363,999000
+Sindh,ALL TRANSMISSIONS,19630,2120000
+ALL PROVINCES,Automatic,44727,3450000
+ALL PROVINCES,Manual,42629,1250000
+ALL PROVINCES,ALL TRANSMISSIONS,87356,2150000

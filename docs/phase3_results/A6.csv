@@ -1,0 +1,19 @@
+province,city_name,listings,median_price,vs_national_median_pct
+Punjab,Lahore,18569,2485000.0,16.0
+Sindh,Karachi,18066,2125000.0,-1.0
+Islamabad Capital Territory,Islamabad,12741,2450000.0,14.0
+Punjab,Rawalpindi,5939,1625000.0,-24.0
+Khyber Pakhtunkhwa,Peshawar,4355,2100000.0,-2.0
+Punjab,Faisalabad,3592,2180000.0,1.0
+Punjab,Multan,2708,2300000.0,7.0
+Punjab,Gujranwala,2096,2300000.0,7.0
+Punjab,Sialkot,1357,2700000.0,26.0
+Punjab,Sargodha,984,1897500.0,-12.0
+Sindh,Hyderabad,924,2200000.0,2.0
+Khyber Pakhtunkhwa,Abbottabad,810,1700000.0,-21.0
+Punjab,Bahawalpur,805,1980000.0,-8.0
+Khyber Pakhtunkhwa,Mardan,794,1600000.0,-26.0
+Punjab,Gujrat,762,2100000.0,-2.0
+Punjab,Wah Cantt,650,1522500.0,-29.0
+Balochistan,Quetta,603,2130000.0,-1.0
+Punjab,Rahim Yar Khan,508,2050000.0,-5.0
