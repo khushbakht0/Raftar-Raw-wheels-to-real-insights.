@@ -14,3 +14,4 @@ SELECT (SELECT COUNT(*) FROM project_dw.dim_vehicle) AS before_rows,
        (SELECT COUNT(*) FROM (SELECT DISTINCT make, model, model_year, engine_cc, body_type,
               variant_norm, fuel_norm, trans_norm
         FROM project_dw.v_dim_vehicle_norm) x)        AS after_rows;
+
