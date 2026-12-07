@@ -1,0 +1,6 @@
+fuel_type,listings,share_pct,median_price
+Petrol,80913,91.38,2050000.0
+Diesel,3935,4.44,4225000.0
+Hybrid,2782,3.14,4100000.0
+Unknown,819,0.92,580000.0
+Electric,100,0.11,29000000.0

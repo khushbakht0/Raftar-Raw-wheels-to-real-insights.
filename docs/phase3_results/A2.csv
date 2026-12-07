@@ -1,0 +1,4 @@
+year,month_name,listings,days_covered,listings_per_day,avg_price,median_price,median_price_growth_pct,listings_per_day_growth_pct
+2022,August,6733,17,396,2723794,1925000,,
+2022,September,51020,30,1701,2931287,2050000,6.49,329.40
+2022,October,30787,10,3079,3305720,2310000,12.68,81.03
