@@ -1,5 +1,3 @@
--- Phase 3 OLAP queries: ROLLUP, CUBE, GROUPING SETS. GROUPING(col) = 1 marks a subtotal row.
-
 -- O1 ROLLUP Province > City: city rows, province totals, grand total (top provinces, cities with 1000+ listings)
 SELECT CASE WHEN GROUPING(c.province) = 1 THEN 'GRAND TOTAL' ELSE c.province END AS province,
        CASE WHEN GROUPING(c.province) = 1 THEN ''

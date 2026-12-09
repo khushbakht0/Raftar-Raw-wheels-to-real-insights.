@@ -1,6 +1,3 @@
--- Phase 3 reporting views (Power BI ready). Mapping to the brief: vw_monthly_listings = vw_monthly_sales,
--- vw_market_segment_analysis = vw_customer_analysis, vw_make_model_performance = vw_product_performance.
-
 CREATE OR REPLACE VIEW project_reporting.vw_monthly_listings AS
 WITH monthly AS (
     SELECT d.year, d.month, d.month_name,
@@ -19,6 +16,8 @@ SELECT year, month, month_name, listings, days_covered,
        ROUND((median_price - LAG(median_price) OVER (ORDER BY year, month)) * 100.0
              / LAG(median_price) OVER (ORDER BY year, month), 2) AS median_price_growth_pct
 FROM monthly;
+
+select * from project_reporting.vw_monthly_listings
 
 CREATE OR REPLACE VIEW project_reporting.vw_daily_trend AS
 SELECT d.full_date, d.year, d.month, d.month_name,

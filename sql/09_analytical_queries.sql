@@ -1,5 +1,3 @@
--- Phase 3 analytical SQL. Prices are ASKING prices, never revenue. Window used: last-updated date Aug-Oct 2022.
-
 -- A1 Market KPIs (COUNT, SUM, AVG)
 SELECT COUNT(*)                         AS total_listings,
        SUM(f.listing_count)             AS listing_count_sum,

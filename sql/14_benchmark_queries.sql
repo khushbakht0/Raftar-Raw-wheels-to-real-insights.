@@ -29,6 +29,7 @@ ORDER BY f.asking_price_pkr
 LIMIT 100;
 
 -- B5 Rare model lookup: all Honda Vezel 2021 listings with city
+EXPLAIN ANALYZE
 SELECT f.source_listing_id, c.city_name, f.asking_price_pkr
 FROM project_dw.fact_listing_observation f
 JOIN project_dw.dim_vehicle v ON v.vehicle_key = f.vehicle_key
